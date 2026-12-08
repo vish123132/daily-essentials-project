@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: daily-inventory
+data:
+  DB_HOST: "mariadb"      # name of the MariaDB ClusterIP Service
+  DB_PORT: "3306"
+  DB_NAME: "inventory"
+  PORT: "3000"

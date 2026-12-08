@@ -1,0 +1,33 @@
+# Local testing only. Kubernetes uses the manifests in ./kubernetes
+# nginx.conf proxies to host "backend", which matches the compose service name below.
+services:
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ChangeMe-Root-123
+      MARIADB_DATABASE: inventory
+      MARIADB_USER: inventory_user
+      MARIADB_PASSWORD: ChangeMe-User-123
+    volumes:
+      - dbdata:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_NAME: inventory
+      DB_USER: inventory_user
+      DB_PASSWORD: ChangeMe-User-123
+    depends_on:
+      - mariadb
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  dbdata:
