@@ -12,7 +12,7 @@ services:
       - dbdata:/var/lib/mysql
 
   backend:
-    build: ./backend
+    build: ../backend
     environment:
       DB_HOST: mariadb
       DB_PORT: "3306"
@@ -23,7 +23,7 @@ services:
       - mariadb
 
   frontend:
-    build: ./frontend
+    build: ../frontend
     ports:
       - "8080:80"
     depends_on:

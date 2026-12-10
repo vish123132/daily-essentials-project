@@ -112,5 +112,6 @@ app.delete("/api/items/:id", async (req, res) => {
 });
 
 // Start HTTP first so the liveness probe passes while the DB warms up.
-app.listen(PORT, () => console.log(`Backend listening on port ${PORT}`));
-initDb();
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Backend listening on port ${PORT}`);
+});
