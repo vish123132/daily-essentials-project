@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: <AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/daily-backend:v1
+          image: 893747816901.dkr.ecr.ap-south-1.amazonaws.com/daily-backend:v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
